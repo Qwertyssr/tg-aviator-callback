@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>TG Aviator sign-in</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: Inter, system-ui, sans-serif;
+        background: #ffffff;
+        color: #1e1e1e;
+      }
+      main {
+        max-width: 320px;
+        padding: 24px;
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0 0 16px;
+        font-size: 13px;
+        line-height: 18px;
+        color: #3d3d3d;
+      }
+      a {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 4px;
+        background: #0059ff;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Returning to TG Aviator…</h1>
+      <p>If the app doesn't open by itself, tap the button.</p>
+      <a id="open" href="com.opentext.tgaviator:/oauth2redirect">Open TG Aviator</a>
+    </main>
+    <script>
+      // CSA redirect target for the TG Aviator mobile app: hands the authorization code to the app.
+      (function () {
+        // Fixed target, so the page can't be used to send the code anywhere else.
+        const APP_LINK = 'com.opentext.tgaviator:/oauth2redirect';
+        const received = new URLSearchParams(window.location.search);
+        const forwarded = new URLSearchParams();
+        ['code', 'state', 'error', 'error_description'].forEach((name) => {
+          const value = received.get(name);
+          if (value !== null) forwarded.set(name, value);
+        });
+        const target = APP_LINK + '?' + forwarded.toString();
+        // Keeps the code out of the browser history.
+        window.history.replaceState(null, '', window.location.pathname);
+        document.getElementById('open').setAttribute('href', target);
+        window.location.replace(target);
+      })();
+    </script>
+  </body>
+</html>
